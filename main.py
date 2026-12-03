@@ -32,6 +32,14 @@ def main():
 
     path = os.path.join(output_dir, "entry.txt")
     data = SENTENCE.encode("utf-8")
+    # Self-check against the competition gate before writing: one
+    # sentence, 1-180 chars (kept to 120 by the brief), a single line
+    # with no trailing whitespace.
+    text = SENTENCE
+    if not (1 <= len(text) <= 120):
+        raise ValueError("entry must be 1-120 chars, got %d" % len(text))
+    if "\n" in text or text != text.strip():
+        raise ValueError("entry must be a single line with no edge whitespace")
     with open(path, "wb") as f:
         f.write(data)
     os.chmod(path, 0o644)
